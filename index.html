@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en" class="opened"><head><meta charset="utf-8">
+<title>Planner</title>
+<meta name="robots" content="noindex,nofollow">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob:; connect-src 'self' https://*.supabase.co wss://*.supabase.co; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-180.png">
+<meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Planner"><meta name="theme-color" content="#7a1436">
+<link rel="stylesheet" href="fonts.css">
+<link rel="stylesheet" href="planner.css">
+<script src="early.js"></script>
+</head><body>
+<div id="letter" role="dialog" aria-modal="true" aria-label="A letter for you">
+  <div class="env" id="env">
+    <div class="paper"><p class="hi" id="lname"></p><p class="msg" id="lmsg"></p><button class="btn" data-a="closeLetter">Open my planner</button></div>
+    <div class="back"></div><div class="front"></div><div class="flap"></div>
+    <button class="seal" data-a="openLetter" aria-label="Open the letter"><svg viewBox="0 0 24 24" width="34" height="34"><path fill="currentColor" d="M12 21C5 15.5 2 12 2 8.2 2 5.200 4.300 3 7 3c2 0 3.800 1.100 5 3 1.200-1.900 3-3 5-3 2.700 0 5 2.200 5 5.200 0 3.800-3 7.300-10 12.800z"/></svg></button>
+    <p class="to" id="lto"></p>
+  </div>
+  <p class="hint" id="lhint">Tap the heart to open</p>
+</div>
+<header id="head">
+  <div class="top"><div class="who"><a class="brand" href="#today" id="brand">Planner</a><span id="sync" role="status"></span></div>
+  <form class="catch" data-s="catch"><input id="catch" placeholder="Catch a thought" aria-label="Catch a thought" autocomplete="off"><select id="catchto" aria-label="Save it as"><option value="today">Task today</option><option value="later">Task for later</option><option value="note">Note</option><option value="post">Post idea</option><option value="bucket">Bucket list</option><option value="shop">To buy</option><option value="book">Book to read</option></select><button class="add" aria-label="Save thought">Add</button></form>
+  <div class="tools"><button data-a="search" aria-label="Search" id="bsearch"></button><button data-a="replay" aria-label="Read the letter again" id="bheart"></button><a href="#look" aria-label="Settings" id="bset"></a></div></div>
+  <nav id="tabs" aria-label="Sections"></nav>
+</header>
+<main id="main"><p class="load" id="load">Opening your planner…</p></main>
+<div id="login" hidden><form class="p" data-s="login"><svg viewBox="0 0 300 120" aria-hidden="true" id="lfl"></svg><h1>Welcome</h1><p id="lnote">Sign in to open your planner.</p>
+<label>Email<input id="lemail" type="email" autocomplete="username" required></label><label>Password<input id="lpass" type="password" autocomplete="current-password" required></label><p id="lerr" role="alert" hidden></p><button class="btn">Sign in</button></form></div>
+<dialog id="dlg"></dialog>
+<div id="toast" role="status"></div>
+<script src="config.js"></script><script src="vendor/supabase.js"></script><script src="core.js"></script><script src="plan.js"></script><script src="life.js"></script><script src="boot.js"></script><script src="cloud.js"></script>
+</body></html>
