@@ -7,9 +7,10 @@
 <link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-180.png">
 <meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Planner"><meta name="theme-color" content="#7a1436">
 <link rel="stylesheet" href="fonts.css">
-<link rel="stylesheet" href="planner.css">
+<link rel="stylesheet" href="planner.css"><link rel="stylesheet" href="glass.css">
 <script src="early.js"></script>
 </head><body>
+<div id="bg" aria-hidden="true"></div>
 <div id="letter" role="dialog" aria-modal="true" aria-label="A letter for you">
   <div class="env" id="env">
     <div class="paper"><p class="hi" id="lname"></p><p class="msg" id="lmsg"></p><button class="btn" data-a="closeLetter">Open my planner</button></div>
@@ -30,5 +31,5 @@
 <label>Email<input id="lemail" type="email" autocomplete="username" required></label><label>Password<input id="lpass" type="password" autocomplete="current-password" required></label><p id="lerr" role="alert" hidden></p><button class="btn">Sign in</button></form></div>
 <dialog id="dlg"></dialog>
 <div id="toast" role="status"></div>
-<script src="config.js"></script><script src="vendor/supabase.js"></script><script src="core.js"></script><script src="plan.js"></script><script src="life.js"></script><script src="boot.js"></script><script src="cloud.js"></script>
+<script src="config.js"></script><script src="vendor/supabase.js"></script><script src="core.js"></script><script src="plan.js"></script><script src="life.js"></script><script src="dash.js"></script><script src="boot.js"></script><script src="cloud.js"></script>
 </body></html>
