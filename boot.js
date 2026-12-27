@@ -36,3 +36,6 @@ let iw=innerWidth;addEventListener('resize',()=>{if((iw<800)!==(innerWidth<800)&
 new MutationObserver(theme).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});matchMedia('(prefers-color-scheme:dark)').addEventListener('change',theme);
 setInterval(tick,1000);setInterval(retry,20000);addEventListener('online',()=>{syncS();retry()});addEventListener('offline',syncS);let dayNow=today();setInterval(()=>{if(today()!==dayNow){dayNow=today();render(true)}},30000);
 $('bsearch').innerHTML=ic(IC.search,22);$('bheart').innerHTML=ic(IC.heart,22);$('bset').innerHTML=ic(IC.gear,22);
+
+// keep the hint in an empty date or time box, and drop it once something is chosen
+for(const n of['input','change'])document.addEventListener(n,ev=>{const x=ev.target;if(x.dataset?.hint)x.value?x.removeAttribute('data-none'):x.setAttribute('data-none',x.dataset.hint)});

@@ -136,7 +136,7 @@ function field([k,l,t,o,h,dv],v){v=v??dv??'';const i='f-'+k,L=(x)=>`<label ${h?'
  if(t==='chk')return`<label style="display:flex;align-items:center;gap:10px;min-height:44px"><input type="checkbox" id="${i}" ${v?'checked':''} style="width:22px;height:22px;accent-color:var(--btn)">${l}</label>`;
  if(t==='stars')return`<div class="fl0"><span>${l}</span><div class="sr" data-stars="${+v||0}">${[1,2,3,4,5].map(n=>btn('star',n<=v?'★':'☆',`type="button" data-n="${n}" aria-label="${plural(n,'star')}"`,'')).join('')}</div></div>`;
  if(t==='color')return L(`<input type="color" id="${i}" value="${/^#[0-9a-f]{6}$/i.test(v)?v:'#8a63d2'}">`);
- return L(`<input id="${i}" type="${{text:'text',date:'date',time:'time',num:'number'}[t]}" ${t==='num'?'step="any" min="0" inputmode="decimal"':''} value="${e(v)}" ${o===1?'required':''} autocomplete="off">`);
+ return L(`<input id="${i}" type="${{text:'text',date:'date',time:'time',num:'number'}[t]}" ${t==='num'?'step="any" min="0" inputmode="decimal"':''} value="${e(v)}" ${o===1?'required':''} ${t==='date'||t==='time'?`data-hint="${t==='date'?'Pick a day':'Pick a time'}" ${v?'':`data-none="${t==='date'?'Pick a day':'Pick a time'}"`}`:''} autocomplete="off">`);
 }
 function openForm(t,id,defs={}){
  const o=id?get(id):defs;if(!o)return;const s=T[t];dlg={t,id,photos:{},was:o,fresh:[]};
