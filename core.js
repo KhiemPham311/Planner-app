@@ -57,12 +57,13 @@ async function files(list){const r=[];if(!navigator.onLine||needLogin){toast(nee
 // ---------- toast, render, theme ----------
 let tt;function toast(m,undo){const b=$('toast');b.textContent=m;if(undo){const u=document.createElement('button');u.textContent='Undo';u.onclick=()=>{undo();b.className=''};b.append(u)}b.className='on';clearTimeout(tt);tt=setTimeout(()=>b.className='',undo?8000:3500)}
 function banner(){syncS();let b=$('warn');if(!saveErr){b?.remove();return}if(!b){b=document.createElement('p');b.id='warn';b.className='warn';b.setAttribute('role','alert');$('head').after(b)}b.textContent=saveErr}
-const NAV=[['today','Today','sun',[['today','Dashboard']]],['plan','Plan','cal',[['week','Week'],['calendar','Calendar'],['habits','Habits'],['routines','Routines'],['projects','Projects'],['notes','Notes'],['reset','Weekly reset']]],['school','School','cap',[['school','Courses'],['timetable','Timetable'],['exams','Exams and deadlines'],['study','Study time']]],['dreams','Dreams','star',[['year','Your year'],['goals','Goals'],['bucket','Bucket list'],['vision','Vision board']]],['insta','Posts','cam',[['feed','Feed preview'],['posts','Post plan'],['mood','Mood board'],['captions','Captions']]],['life','Life','cup',[['meals','Meals'],['workouts','Workouts'],['challenges','Challenges'],['money','Money'],['library','Library'],['travel','Travel'],['home','Home'],['people','People']]]];
+const NAV=[['today','Today','sun',[['today','Dashboard']]],['plan','Plan','cal',[['week','Week'],['inbox','Inbox'],['calendar','Calendar'],['habits','Habits'],['routines','Routines'],['projects','Projects'],['notes','Notes'],['reset','Weekly reset']]],['school','School','cap',[['school','Courses'],['timetable','Timetable'],['exams','Exams and deadlines'],['study','Study time']]],['dreams','Dreams','star',[['year','Your year'],['goals','Goals'],['bucket','Bucket list'],['vision','Vision board']]],['insta','Posts','cam',[['feed','Feed preview'],['posts','Post plan'],['mood','Mood board'],['captions','Captions']]],['life','Life','cup',[['meals','Meals'],['workouts','Workouts'],['challenges','Challenges'],['money','Money'],['library','Library'],['travel','Travel'],['home','Home'],['people','People']]]];
 let page='today';const hidden=()=>opt('hide',[]);
-const band=(t,sub,acts='')=>{const g=NAV.find(g=>g[3].some(s=>s[0]===page));return`<div class="band"><div>${g?`<nav class="subs" data-keep="subs" aria-label="${g[1]} pages">${g[3].filter(s=>!hidden().includes(s[0])||s[0]===page).map(s=>`<a href="#${s[0]}" ${s[0]===page?'aria-current="page"':''}>${s[1]}</a>`).join('')}</nav>`:''}<div class="ttl"><div><h1>${t}</h1>${sub?`<p>${sub}</p>`:''}</div><div class="acts">${acts}</div></div></div></div>`};
+const band=(t,sub,acts='')=>{const g=NAV.find(g=>g[3].some(s=>s[0]===page));return`<div class="band"><div>${g?`<nav class="subs" data-keep="subs" aria-label="${g[1]} pages">${g[3].filter(s=>!hidden().includes(s[0])||s[0]===page).map(s=>`<a href="#${s[0]}" ${s[0]===page?'aria-current="page"':''}>${s[1]}${bdg(s[0])}</a>`).join('')}</nav>`:''}<div class="ttl"><div><h1>${t}</h1>${sub?`<p>${sub}</p>`:''}</div><div class="acts">${acts}</div></div></div></div>`};
 // side bar groups: a group she opened or closed stays that way; the others open only while in use
 const navOpen=(k,on)=>set().nav?.[k]??on;
 A.navt=el=>{const g=el.closest('.ng'),o=!g.classList.contains('open');g.classList.toggle('open',o);el.setAttribute('aria-expanded',o);put('settings',{t:'settings',nav:{...set().nav,[el.dataset.k]:o}},true)};
+const bdg=p=>{const n=p==='inbox'?all('inbox').length:0;return n?`<b class="bdg" aria-label="${plural(n,'thought')}">${n}</b>`:''};
 let stale=false;
 function render(remote){
  if(!ready)return;flushAll();const m=$('main'),f=document.activeElement;
@@ -75,10 +76,10 @@ function render(remote){
  if(fid&&$(fid)){$(fid).focus({preventScroll:true});if(sel)try{$(fid).setSelectionRange(...sel)}catch(x){}}
  else if(fk&&fk[0]){for(const x of m.querySelectorAll(`[data-a="${fk[0]}"]`))if(x.dataset.id===fk[1]&&x.dataset.k===fk[2]&&x.dataset.n===fk[3]&&x.dataset.v===fk[4]){x.focus({preventScroll:true});break}}
  $('brand').textContent=brandT();
- $('tabs').innerHTML=NAV.map(g=>{const s=g[3].filter(s=>!hidden().includes(s[0]));if(!s.length)return'';const on=g[3].some(x=>x[0]===page),many=s.length>1,op=many&&navOpen(g[0],on);return`<div class="ng ${on?'on':''} ${op?'open':''}"><a class="nm" href="#${s[0][0]}" ${on?'aria-current="true"':''}>${ic(IC[g[2]])}<span>${g[1]}</span></a>${many?`<button class="nt" data-a="navt" data-k="${g[0]}" aria-expanded="${op}" aria-label="Pages in ${g[1]}">${ic(IC.right,17)}</button><div class="sw"><div class="sn">${s.map(x=>`<a href="#${x[0]}" ${x[0]===page?'aria-current="page"':''}>${x[1]}</a>`).join('')}</div></div>`:''}</div>`}).join('');
+ $('tabs').innerHTML=NAV.map(g=>{const s=g[3].filter(s=>!hidden().includes(s[0]));if(!s.length)return'';const on=g[3].some(x=>x[0]===page),many=s.length>1,op=many&&navOpen(g[0],on);return`<div class="ng ${on?'on':''} ${op?'open':''}"><a class="nm" href="#${s[0][0]}" ${on?'aria-current="true"':''}>${ic(IC[g[2]])}<span>${g[1]}</span></a>${many?`<button class="nt" data-a="navt" data-k="${g[0]}" aria-expanded="${op}" aria-label="Pages in ${g[1]}">${ic(IC.right,17)}</button><div class="sw"><div class="sn">${s.map(x=>`<a href="#${x[0]}" ${x[0]===page?'aria-current="page"':''}>${x[1]}${bdg(x[0])}</a>`).join('')}</div></div>`:''}</div>`}).join('');
  F[page]?.();
 }
-const go=()=>{const h=location.hash.slice(1),n=P[h]?h:'today';if(n!==page){page=n;const m=$('main');m.innerHTML='';scrollTo(0,0)}render();document.querySelector('.subs [aria-current]')?.scrollIntoView({block:'nearest',inline:'center'})};
+const go=()=>{const h=location.hash.slice(1),n=P[h]?h:'today';if(n!==page){if(page==='notes')UI.nl='';page=n;const m=$('main');m.innerHTML='';scrollTo(0,0)}render();document.querySelector('.subs [aria-current]')?.scrollIntoView({block:'nearest',inline:'center'})};
 const THEMES={Cherry:['#7a1436','#f7c6d3','#f0532d'],Sky:['#1b3f77','#bfdcf5','#e4572e'],Matcha:['#34502c','#d3e2b4','#e8704f'],Lilac:['#4a2a78','#dccbf4','#ec7a45'],Butter:['#6b3a12','#fbe08f','#d8432f'],Peach:['#8a2f1c','#ffccb0','#2f7f78'],Lagoon:['#0f4a4c','#b2e0d9','#f0654a'],Cocoa:['#3f2419','#e2ccb8','#b8405c'],Mono:['#1b1b1b','#e2e2e2','#d6336c']};
 const FONTS={Romantic:['"Yeseva One",Georgia,serif',400],Round:['Quicksand,sans-serif',700],Handwritten:['"Dancing Script",cursive',700],Clean:['"Be Vietnam Pro",sans-serif',700]};
 const rgb=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)), hex=a=>'#'+a.map(v=>Math.round(Math.max(0,Math.min(255,v))).toString(16).padStart(2,'0')).join('');
@@ -120,6 +121,7 @@ const T={
  trip:{n:'Trip',f:[['title','Where to','text',1],['photo','Photo','photo'],['date','From','date',,'h'],['to','To','date',,'h'],['budget','Budget','num',,'h'],['who','With','text',,'h'],['stay','Staying at','text'],['places','Places to see','list'],['packing','Packing list','list'],['notes','Flights, bookings, notes','area']]},
  chore:{n:'Chore',f:[['title','Chore','text',1],['room','Room','text',,'h'],['every','Every how many days','num',1,'h',7]]},
  person:{n:'Person',f:[['title','Name','text',1],['photo','Photo','photo'],['bday','Birthday','date'],['gifts','Gift ideas','list'],['notes','Things to remember','area']]},
+ inbox:{n:'Thought',f:[['title','Thought','area']]},
  note:{n:'Note',f:[]}
 };
 let dlg=null;
@@ -140,7 +142,7 @@ function openForm(t,id,defs={}){
  const o=id?get(id):defs;if(!o)return;const s=T[t];dlg={t,id,photos:{},was:o,fresh:[]};
  let out='',buf=[];const fl=()=>{while(buf.length)out+=buf.length>1?`<div class="two">${buf.shift()}${buf.shift()}</div>`:buf.shift()};
  for(const f of s.f){const x=field(f,o[f[0]]);if(!x)continue;if(f[4]==='h')buf.push(x);else{fl();out+=x}if(f[2]==='photo')dlg.photos[f[0]]=o[f[0]]||''}fl();
- $('dlg').innerHTML=`<form class="f" data-s="form" novalidate><div class="hd" style="margin:0"><h2>${id?e(s.n):'New '+e(s.n.toLowerCase())}</h2>${btn('close',ic(IC.x),'type="button" aria-label="Close"','ic')}</div>${out}<p class="err" role="alert" hidden></p><div class="foot">${id?btn('delForm','Delete','type="button"','lnk'):'<span></span>'}<button class="btn">Save</button></div></form>`;
+ $('dlg').innerHTML=`<form class="f" data-s="form" novalidate><div class="hd" style="margin:0"><h2>${id?e(s.n):'New '+e(s.n.toLowerCase())}</h2>${btn('close',ic(IC.x),'type="button" aria-label="Close"','ic')}</div>${out}${id&&OWN.includes(t)?ownNotes(id):''}<p class="err" role="alert" hidden></p><div class="foot">${id?btn('delForm','Delete','type="button"','lnk'):'<span></span>'}<button class="btn">Save</button></div></form>`;
  if($('dlg').open)$('dlg').close();$('dlg').showModal();if(!id)$('dlg').querySelector('input:not([type=file]),select')?.focus();
 }
 function readForm(){const o={};for(const[k,,t]of T[dlg.t].f){const x=$('f-'+k);
@@ -161,7 +163,9 @@ A.pfx=el=>{const k=el.dataset.k;dlg.photos[k]='';el.closest('.pf').outerHTML=pfi
 C.pf=async el=>{const k=el.dataset.k,d=dlg,r=await files([...el.files].slice(0,1));if(!r[0])return;if(dlg!==d){dropPhoto(r[0].p);return}if(d.photos[k]&&d.fresh.includes(d.photos[k]))dropPhoto(d.photos[k]);d.photos[k]=r[0].p;d.fresh.push(r[0].p);const w=$('dlg').querySelector(`[data-pf="${k}"]`);if(w)w.outerHTML=pfield(k,r[0].p)};
 A.sug=el=>{const{t,v}=el.dataset;add(t,{title:v,...(SUG[t]?.(v)||{})})};const SUG={habit:()=>({goal:7,log:{}}),bucket:()=>({area:'Together'}),challenge:()=>({days:30,date:today(),log:[]}),chore:()=>({every:7}),goal:()=>({area:'Me',steps:[]}),post:()=>({status:'Idea',kind:'Photo',pos:Date.now()}),book:()=>({status:'Want to read'})};
 F.quick=(f)=>{const i=f.querySelector('input'),v=i.value.trim();if(!v)return;i.value='';const{t,s,...d}=f.dataset;add(t,{title:v,...(SUG[t]?.(v)||{}),...d})};
-F.catch=()=>{const i=$('catch'),v=i.value.trim(),to=$('catchto').value;if(!v||!ready)return;i.value='';({today:()=>add('task',{title:v,date:today()}),later:()=>add('task',{title:v,date:''}),note:()=>add('note',{title:v,body:'',u:Date.now()}),post:()=>add('post',{title:v,...SUG.post()}),bucket:()=>add('bucket',{title:v,area:'Together'}),shop:()=>add('shop',{title:v}),book:()=>add('book',{title:v,status:'Want to read'})})[to]();toast('Saved to '+({today:"today's tasks",later:'tasks for later',note:'your notes',post:'your post plan',bucket:'your bucket list',shop:'the shopping list',book:'your library'})[to])};
+// one place that knows how to turn a loose thought into each kind of thing
+const MAKE={inbox:['your inbox',v=>add('inbox',{title:v})],today:["today's tasks",v=>add('task',{title:v,date:today()})],later:['tasks for later',v=>add('task',{title:v,date:''})],note:['your notes',v=>v.length>70?add('note',{title:v.slice(0,60).replace(/\s+\S*$/,'')+'…',body:v,u:Date.now()}):add('note',{title:v,body:'',u:Date.now()})],post:['your post plan',v=>add('post',{title:v,...SUG.post()})],bucket:['your bucket list',v=>add('bucket',{title:v,area:'Together'})],shop:['the shopping list',v=>add('shop',{title:v})],book:['your library',v=>add('book',{title:v,status:'Want to read'})]};
+F.catch=()=>{const i=$('catch'),v=i.value.trim(),m=MAKE[$('catchto').value];if(!v||!ready)return;i.value='';m[1](v);toast('Saved to '+m[0])};
 A.flt=el=>{UI[el.dataset.n]=el.dataset.v;render()};
 A.done=el=>{const o=get(el.dataset.id);put(o.id,{done:!o.done,at2:o.done?undefined:today()})};
 A.li=el=>{const o=get(el.dataset.id),k=el.dataset.k,l=structuredClone(o[k]||[]);l[el.dataset.n].d=!l[el.dataset.n].d;put(o.id,{[k]:l})};
@@ -170,7 +174,7 @@ const lis=(o,k,n=99)=>(o[k]||[]).slice(0,n).map((s,i)=>`<div class="row ${s.d?'d
 const prog=l=>l?.length?l.filter(s=>s.d).length/l.length*100:0;
 A.search=()=>{shut();$('dlg').innerHTML=`<div class="f"><div class="hd" style="margin:0"><h2>Search</h2>${btn('close2',ic(IC.x),'aria-label="Close"','ic')}</div><input id="q" data-i="q" placeholder="Search everything" aria-label="Search everything" autocomplete="off"><div id="qr"></div></div>`;$('dlg').showModal();$('q').focus()};
 A.close2=()=>$('dlg').close();
-I.q=el=>{const q=el.value.toLowerCase().trim();$('qr').innerHTML=q?([...S.values()].filter(o=>T[o.t]&&[o.title,o.body,o.notes,o.author,o.caption].some(x=>String(x||'').toLowerCase().includes(q))).slice(0,30).map(o=>`<div class="row"><button class="t" data-a="found" data-id="${o.id}">${e(o.title||T[o.t].n)}<small>${T[o.t].n}${o.date?', '+fmt(o.date):''}</small></button></div>`).join('')||'<p class="mute">Nothing found. Try another word.</p>'):''};
+I.q=el=>{const q=el.value.toLowerCase().trim();$('qr').innerHTML=q?([...S.values()].filter(o=>T[o.t]&&[o.title,o.key,o.body,o.notes,o.author,o.caption,o.quote].some(x=>String(x||'').toLowerCase().includes(q))).slice(0,30).map(o=>`<div class="row"><button class="t" data-a="found" data-id="${o.id}">${e(o.title||T[o.t].n)}<small>${T[o.t].n}${o.date?', '+fmt(o.date):''}${o.key?': '+e(o.key):''}</small></button></div>`).join('')||'<p class="mute">Nothing found. Try another word.</p>'):''};
 A.found=el=>{$('dlg').close();A.open(el)};
 
 // ---------- everything that has a date ----------
