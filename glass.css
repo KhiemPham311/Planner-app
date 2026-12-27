@@ -140,3 +140,7 @@ input::-webkit-date-and-time-value{text-align:start;min-height:1.4em;margin:0}
 /* iPhone leaves an empty date blank, so say what goes there */
 @supports(-webkit-touch-callout:none){input[data-none]::before{content:attr(data-none);color:var(--mute)}}
 @media(max-width:760px){html:has(dialog[open]){overflow:hidden}}
+/* same height for every box, on iPhone too */
+input[type=date],input[type=time]{padding-block:12px;line-height:22px}
+select{-webkit-appearance:none;appearance:none;padding-right:34px!important;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='16' fill='none' stroke='%238d8589' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2 6l4-4 4 4M2 10l4 4 4-4'/%3E%3C/svg%3E")!important;background-repeat:no-repeat!important;background-position:right 13px center!important;text-overflow:ellipsis}
+.f select{height:48px}
