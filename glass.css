@@ -101,7 +101,7 @@ button:active,.btn:active,.chip:active,.subs a:active,#tabs a:active{transform:s
 .ck[aria-checked=true].pop svg path,.dot[aria-checked=true].pop svg path{stroke-dasharray:24;animation:draw .34s .06s var(--ease) backwards}@keyframes draw{from{stroke-dashoffset:24}to{stroke-dashoffset:0}}
 .enter .band>div,.enter .wrap>:not(.dash),.enter .dash>*{animation:rise .55s var(--ease) backwards}@keyframes rise{from{opacity:0;transform:translateY(14px)}}
 .enter .wrap>:nth-child(2),.enter .dash>:nth-child(2){animation-delay:.04s}.enter .wrap>:nth-child(3),.enter .dash>:nth-child(3){animation-delay:.08s}.enter .dash>:nth-child(4){animation-delay:.12s}.enter .dash>:nth-child(5){animation-delay:.15s}.enter .dash>:nth-child(6){animation-delay:.18s}.enter .dash>:nth-child(n+7){animation-delay:.21s}
-.enter .sn a{animation:slide .4s var(--ease) backwards}.enter .sn a:nth-child(2){animation-delay:.03s}.enter .sn a:nth-child(3){animation-delay:.06s}.enter .sn a:nth-child(n+4){animation-delay:.09s}@keyframes slide{from{opacity:0;transform:translateX(-8px)}}
+.enter .on .sn a{animation:slide .4s var(--ease) backwards}.enter .on .sn a:nth-child(2){animation-delay:.03s}.enter .on .sn a:nth-child(3){animation-delay:.06s}.enter .on .sn a:nth-child(n+4){animation-delay:.09s}@keyframes slide{from{opacity:0;transform:translateX(-8px)}}
 #toast{transition:transform .4s var(--ease),opacity .3s,visibility .3s;transform:translateY(16px);opacity:0}#toast.on{transform:none;opacity:1}
 }
 @media(prefers-reduced-motion:no-preference) and (min-width:601px){dialog[open]{animation:open .34s var(--ease)}@keyframes open{from{opacity:0;transform:translateY(12px) scale(.97)}}}
@@ -115,3 +115,11 @@ button:active,.btn:active,.chip:active,.subs a:active,#tabs a:active{transform:s
 }
 @media print,(hover:none){#glow{display:none}}
 :root.lite{--frost:none;--glass:color-mix(in srgb,var(--panel) 78%,transparent)}
+
+/* side bar groups that open and close */
+.ng{display:contents}.nt,.sw{display:none}
+@media(min-width:1181px){.ng{display:block;position:relative;flex:none}#tabs a.nm{padding-right:50px}
+.nt{display:grid;place-items:center;position:absolute;right:3px;top:3px;width:42px;height:40px;border-radius:12px}.nt svg{transition:transform .35s var(--ease)}.open .nt svg{transform:rotate(90deg)}.on>.nt{color:var(--onbtn)}
+.sw{display:grid;grid-template-rows:0fr}.open>.sw{grid-template-rows:1fr}.sn{min-height:0;overflow:hidden;visibility:hidden;margin-block:0}.open>.sw>.sn{visibility:visible}.sn a:first-child{margin-top:3px}.sn a:last-child{margin-bottom:7px}}
+@media(min-width:1181px) and (prefers-reduced-motion:no-preference){.sw{transition:grid-template-rows .38s var(--ease)}.sn{transition:visibility .38s,opacity .3s;opacity:0}.open>.sw>.sn{opacity:1}}
+@media(hover:hover){.nt:hover{background:color-mix(in srgb,currentColor 14%,transparent)}}

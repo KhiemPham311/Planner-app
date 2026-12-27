@@ -60,6 +60,9 @@ function banner(){syncS();let b=$('warn');if(!saveErr){b?.remove();return}if(!b)
 const NAV=[['today','Today','sun',[['today','Dashboard']]],['plan','Plan','cal',[['week','Week'],['calendar','Calendar'],['habits','Habits'],['routines','Routines'],['projects','Projects'],['notes','Notes'],['reset','Weekly reset']]],['school','School','cap',[['school','Courses'],['timetable','Timetable'],['exams','Exams and deadlines'],['study','Study time']]],['dreams','Dreams','star',[['year','Your year'],['goals','Goals'],['bucket','Bucket list'],['vision','Vision board']]],['insta','Posts','cam',[['feed','Feed preview'],['posts','Post plan'],['mood','Mood board'],['captions','Captions']]],['life','Life','cup',[['meals','Meals'],['workouts','Workouts'],['challenges','Challenges'],['money','Money'],['library','Library'],['travel','Travel'],['home','Home'],['people','People']]]];
 let page='today';const hidden=()=>opt('hide',[]);
 const band=(t,sub,acts='')=>{const g=NAV.find(g=>g[3].some(s=>s[0]===page));return`<div class="band"><div>${g?`<nav class="subs" data-keep="subs" aria-label="${g[1]} pages">${g[3].filter(s=>!hidden().includes(s[0])||s[0]===page).map(s=>`<a href="#${s[0]}" ${s[0]===page?'aria-current="page"':''}>${s[1]}</a>`).join('')}</nav>`:''}<div class="ttl"><div><h1>${t}</h1>${sub?`<p>${sub}</p>`:''}</div><div class="acts">${acts}</div></div></div></div>`};
+// side bar groups: a group she opened or closed stays that way; the others open only while in use
+const navOpen=(k,on)=>set().nav?.[k]??on;
+A.navt=el=>{const g=el.closest('.ng'),o=!g.classList.contains('open');g.classList.toggle('open',o);el.setAttribute('aria-expanded',o);put('settings',{t:'settings',nav:{...set().nav,[el.dataset.k]:o}},true)};
 let stale=false;
 function render(remote){
  if(!ready)return;flushAll();const m=$('main'),f=document.activeElement;
@@ -72,7 +75,7 @@ function render(remote){
  if(fid&&$(fid)){$(fid).focus({preventScroll:true});if(sel)try{$(fid).setSelectionRange(...sel)}catch(x){}}
  else if(fk&&fk[0]){for(const x of m.querySelectorAll(`[data-a="${fk[0]}"]`))if(x.dataset.id===fk[1]&&x.dataset.k===fk[2]&&x.dataset.n===fk[3]&&x.dataset.v===fk[4]){x.focus({preventScroll:true});break}}
  $('brand').textContent=brandT();
- $('tabs').innerHTML=NAV.map(g=>{const s=g[3].filter(s=>!hidden().includes(s[0]));return s.length?`<a href="#${s[0][0]}" ${g[3].some(s=>s[0]===page)?'aria-current="true"':''}>${ic(IC[g[2]])}<span>${g[1]}</span></a>${s.length>1&&g[3].some(x=>x[0]===page)?`<div class="sn">${s.map(x=>`<a href="#${x[0]}" ${x[0]===page?'aria-current="page"':''}>${x[1]}</a>`).join('')}</div>`:''}`:''}).join('');
+ $('tabs').innerHTML=NAV.map(g=>{const s=g[3].filter(s=>!hidden().includes(s[0]));if(!s.length)return'';const on=g[3].some(x=>x[0]===page),many=s.length>1,op=many&&navOpen(g[0],on);return`<div class="ng ${on?'on':''} ${op?'open':''}"><a class="nm" href="#${s[0][0]}" ${on?'aria-current="true"':''}>${ic(IC[g[2]])}<span>${g[1]}</span></a>${many?`<button class="nt" data-a="navt" data-k="${g[0]}" aria-expanded="${op}" aria-label="Pages in ${g[1]}">${ic(IC.right,17)}</button><div class="sw"><div class="sn">${s.map(x=>`<a href="#${x[0]}" ${x[0]===page?'aria-current="page"':''}>${x[1]}</a>`).join('')}</div></div>`:''}</div>`}).join('');
  F[page]?.();
 }
 const go=()=>{const h=location.hash.slice(1),n=P[h]?h:'today';if(n!==page){page=n;const m=$('main');m.innerHTML='';scrollTo(0,0)}render();document.querySelector('.subs [aria-current]')?.scrollIntoView({block:'nearest',inline:'center'})};
