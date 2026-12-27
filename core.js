@@ -72,7 +72,7 @@ function render(remote){
  if(fid&&$(fid)){$(fid).focus({preventScroll:true});if(sel)try{$(fid).setSelectionRange(...sel)}catch(x){}}
  else if(fk&&fk[0]){for(const x of m.querySelectorAll(`[data-a="${fk[0]}"]`))if(x.dataset.id===fk[1]&&x.dataset.k===fk[2]&&x.dataset.n===fk[3]&&x.dataset.v===fk[4]){x.focus({preventScroll:true});break}}
  $('brand').textContent=brandT();
- $('tabs').innerHTML=NAV.map(g=>{const s=g[3].filter(s=>!hidden().includes(s[0]));return s.length?`<a href="#${s[0][0]}" ${g[3].some(s=>s[0]===page)?'aria-current="true"':''}>${ic(IC[g[2]])}<span>${g[1]}</span></a>`:''}).join('');
+ $('tabs').innerHTML=NAV.map(g=>{const s=g[3].filter(s=>!hidden().includes(s[0]));return s.length?`<a href="#${s[0][0]}" ${g[3].some(s=>s[0]===page)?'aria-current="true"':''}>${ic(IC[g[2]])}<span>${g[1]}</span></a>${s.length>1&&g[3].some(x=>x[0]===page)?`<div class="sn">${s.map(x=>`<a href="#${x[0]}" ${x[0]===page?'aria-current="page"':''}>${x[1]}</a>`).join('')}</div>`:''}`:''}).join('');
  F[page]?.();
 }
 const go=()=>{const h=location.hash.slice(1),n=P[h]?h:'today';if(n!==page){page=n;const m=$('main');m.innerHTML='';scrollTo(0,0)}render();document.querySelector('.subs [aria-current]')?.scrollIntoView({block:'nearest',inline:'center'})};
