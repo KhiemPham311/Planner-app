@@ -47,7 +47,7 @@ async function first(){$('load').textContent='Opening your planner…';if(await 
 A.again=()=>first();
 const badKey=k=>{if(/^sb_secret_/.test(k))return true;try{return JSON.parse(atob(k.split('.')[1].replace(/-/g,'+').replace(/_/g,'/'))).role==='service_role'}catch(x){return false}};
 (async()=>{theme();$('lfl').innerHTML=[0,1,2,3,4].map(i=>flower(i+1,40+i*55,124,[58,82,64,86,56][i],.95,...FC[i])).join('');
- if('serviceWorker'in navigator&&location.protocol!=='file:')navigator.serviceWorker.register('sw.js').catch(()=>{});
+ if('serviceWorker'in navigator&&location.protocol!=='file:')updates();
  if(!/^https:\/\/[\w-]+\.supabase\.co\/?$/.test(cfg.url||'')||!cfg.key||/PASTE/.test(cfg.key)){$('load').textContent='Not set up yet. Add the project address and public key to config.js.';return}
  if(badKey(cfg.key)){$('load').textContent='Stopped: config.js holds a secret key. Replace it with the publishable key, and create a new secret key in Supabase.';return}
  sb=supabase.createClient(cfg.url,cfg.key,{auth:{storageKey:'planner-login',detectSessionInUrl:false}});
@@ -58,3 +58,11 @@ const badKey=k=>{if(/^sb_secret_/.test(k))return true;try{return JSON.parse(atob
 })();
 addEventListener('online',()=>{syncS();sync()});addEventListener('offline',syncS);setInterval(()=>failed.size&&retry(),20000);setInterval(()=>!document.hidden&&ready&&pull(),120000);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&ready)sync()});
+
+// new versions: look for one when the planner is opened or comes back, then switch over when she is not in the middle of something
+function updates(){const sw=navigator.serviceWorker;let had=!!sw.controller,due=false,last=0,reg=null;
+ const swap=()=>{const f=document.activeElement;if(!due||$('dlg').open||!$('login').hidden&&$('lpass').value||$('letter').classList.contains('show')||/INPUT|TEXTAREA|SELECT/.test(f?.tagName)&&!document.hidden||dr)return;due=false;flushAll();setTimeout(()=>location.reload(),250)};
+ const look=()=>{if(reg&&Date.now()-last>60000){last=Date.now();reg.update().catch(()=>{})}};
+ sw.addEventListener('controllerchange',()=>{if(!had){had=true;return}due=true;swap()});
+ sw.register('sw.js',{updateViaCache:'none'}).then(r=>{reg=r;look()}).catch(()=>{});
+ document.addEventListener('visibilitychange',()=>{swap();if(!document.hidden)look()});document.addEventListener('focusout',()=>setTimeout(swap,300));setInterval(()=>{swap();look()},15000)}

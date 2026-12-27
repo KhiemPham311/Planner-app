@@ -10,6 +10,6 @@ A personal planner that installs on a phone or computer, works offline and syncs
 
 ## Good to know
 - Nothing personal belongs in this repository. Entries and photos live in Supabase and are readable only after signing in.
-- After changing any file, raise the number in `V` in `sw.js` so installed copies update.
+- After changing any file, run `python3 tools/build.py` before you commit, so devices get the complete new version.
 - Forgotten password: in the SQL Editor run
   `update auth.users set encrypted_password = extensions.crypt('NEW PASSWORD', extensions.gen_salt('bf')) where email = 'EMAIL';`
