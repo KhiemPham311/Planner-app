@@ -5,7 +5,7 @@ let lastBloom=null;
 function garden(){const ym=today().slice(0,7),n=sum(all('habit'),h=>Object.keys(h.log||{}).filter(k=>k.startsWith(ym)).length),N=38;
  const slot=[...Array(N)].map((_,i)=>i).sort((a,b)=>Math.abs(a-N/2+.3)%7-Math.abs(b-N/2+.3)%7||Math.abs(a-N/2)-Math.abs(b-N/2));
  const at=(i,r)=>{const s=slot[i%N],h=hash('g'+i+r*31);return{h,x:16+s*(1168/(N-1))+(h%15)-7,y:240,H:(r?48:92)+(h>>>3)%78}};
- let s='';for(let i=0;i<N;i++){const a=at(i,0),c=FC[(a.h>>>5)%5],on=i<n;s+=`<g class="bloom ${on&&lastBloom!=null&&i>=lastBloom?'fresh':''}">${flower(a.h>>>4,a.x,a.y,a.H,on?.95:.62,c[0],c[1],on)}</g>`}
+ let s='';for(let i=0;i<N;i++){const a=at(i,0),c=FC[(a.h>>>5)%5],on=i<n;s+=`<g class="bloom ${on?'':'bud'} ${on&&lastBloom!=null&&i>=lastBloom?'fresh':''}">${flower(a.h>>>4,a.x,a.y,a.H,on?.95:.62,c[0],c[1],on)}</g>`}
  for(let i=N;i<Math.min(n,N*3);i++){const a=at(i,1),c=FC[(a.h>>>5)%5];s+=`<g class="bloom ${lastBloom!=null&&i>=lastBloom?'fresh':''}">${flower(a.h>>>4,a.x+10,a.y,a.H*(i>=N*2?.6:1),.72,c[0],c[1])}</g>`}
  lastBloom=n;return[n,`<svg class="garden" style="--stem:color-mix(in srgb,#3f8a5a 78%,var(--field))" viewBox="0 0 1200 240" preserveAspectRatio="xMidYMax slice" role="img" aria-label="Your garden, ${plural(n,'flower')} this month">${s}</svg>`]}
 A.carry=()=>{const d=today();all('task',o=>o.date&&o.date<d&&!o.done).forEach(o=>put(o.id,{date:d},true));render()};
@@ -19,8 +19,8 @@ function hours(days,items){const one=innerWidth<800,ds=one?[wdate()]:days,H0=6,H
  return`<div class="hc" data-a="slot" data-d="${d}">${d===today()&&nm>=360?`<div class="nowl" style="top:${(nm-360)/60*px}px"></div>`:''}${ev.map(x=>itB(x,`;top:${(x.a-H0*60)/60*px}px;height:${Math.max(22,(Math.min(x.b,H1*60)-x.a)/60*px-2)}px;left:${x.l/x.w*100}%;width:${100/x.w}%`)).join('')}</div>`}).join('')}</div><p class="mute">Tap an empty spot to add something at that time.</p>`}
 A.slot=(el,ev)=>{const h=6+Math.floor((ev.clientY-el.getBoundingClientRect().top)/48),x=page==='timetable'?{repeat:'weekly',course:all('course')[0]?.id||''}:{};openForm('event',null,{date:el.dataset.d,start:pad(Math.min(23,h))+':00',end:h<22?pad(h+1)+':00':'',...x})};
 P.week=()=>{const w=weekOf(wdate()),v=UI.wv||'List',late=all('task',o=>!o.date);
- return band('Your week','Hold a task and drag it to another day, or tap it to change it.',nav('wk',wlabel(wdate()))+btn('wtoday','This week','','btn alt')+newB('event','Add event'))+`<div class="wrap">${chips('wv',['List','Hours'],v)}
- ${v==='Hours'?hours(w,onDay):`<div class="week">${w.map((d,i)=>`<section class="day ${d===today()?'now':''}" data-drop="${d}"><header><span>${DAY[i]}</span><b>${D(d).getDate()}</b></header>${onDay(d).map(x=>itB(x)).join('')}${tasks(d).map(o=>taskR(o,`data-drag="${o.id}"`)).join('')}${btn('new','+ Add task',`data-t="task" data-date="${d}"`,'plus')}</section>`).join('')}</div>`}
+ return band('Your week','Hold a task and drag it to another day, or tap it to change it.',nav('wk',wlabel(wdate()))+(monday(wdate())===monday(today())?'':btn('wtoday','This week','','btn alt'))+newB('event','Add event'))+`<div class="wrap">${chips('wv',['List','Hours'],v)}
+ ${v==='Hours'?hours(w,onDay):`<div class="week">${w.map((d,i)=>`<section class="day ${d===today()?'now':''}" data-drop="${d}"><header><span>${DAY[i]}</span><b>${D(d).getDate()}</b></header><div class="dc">${onDay(d).map(x=>itB(x)).join('')}${tasks(d).map(o=>taskR(o,`data-drag="${o.id}"`)).join('')}</div>${btn('new','+ Add task',`data-t="task" data-date="${d}"`,'plus')}</section>`).join('')}</div>`}
  <div class="p" data-drop=""><header><h2>For later</h2><span class="mute">Tasks without a day</span></header>${late.sort((a,b)=>!!a.done-!!b.done).map(o=>taskR(o,`data-drag="${o.id}"`)).join('')||'<p class="mute">Drop a task here to decide later.</p>'}${qa('task','Add a task for later','data-date=""')}</div></div>`};
 // ---------- Calendar ----------
 A.mon=el=>{UI.m=addM(UI.m||today().slice(0,7),+el.dataset.n);render()};

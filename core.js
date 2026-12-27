@@ -51,7 +51,7 @@ function put(id,patch,quiet){if(!ready)return;const was=S.get(id),o=was||{id,c:D
 const add=(t,o)=>put(nid(),{t,...o});
 function del(id,quiet){if(!ready)return;const o=S.get(id);if(!o)return;S.delete(id);mark(id);render();if(quiet)return;let undone=false;toast('Deleted',()=>{undone=true;S.set(id,o);mark(id);render()});if(o.photo)setTimeout(()=>{if(!undone)dropPhoto(o.photo)},9000)}
 const retry=()=>{for(const id of[...failed])if(!running.has(id)){dirty.add(id);flush(id)}};
-function syncS(){$('sync').textContent=!ready?'':!navigator.onLine?'Offline':needLogin?'Sign in to sync':failed.size?(saveErr?'Not saved yet':'Waiting to sync'):running.size||dirty.size||pulling?'Syncing…':'Synced'}
+function syncS(){$('sync').textContent=!ready?'':!navigator.onLine?'Offline':needLogin?'Sign in to sync':failed.size?(saveErr?'Not saved yet':'Waiting to sync'):running.size||dirty.size||pulling?'Syncing…':'Synced';$('sync').classList.toggle('fine',$('sync').textContent==='Synced')}
 async function files(list){const r=[];if(!navigator.onLine||needLogin){toast(needLogin?'Sign in again to add photos.':'Adding a photo needs internet. Try again when you are online.');return r}toast('Adding photo…');for(const f of list)try{if(!f.type.startsWith('image/'))throw 0;r.push(await savePhoto(f))}catch(x){toast(x?.upload?'The photo could not be uploaded. Check your connection and try again.':'That photo could not be added. Try a JPG or PNG.');return r}toast('Photo added');return r}
 
 // ---------- toast, render, theme ----------
@@ -75,7 +75,7 @@ function render(remote){
  m.querySelectorAll('[data-keep]').forEach(x=>{const s=sc[x.dataset.keep];if(s)[x.scrollLeft,x.scrollTop]=s});
  if(fid&&$(fid)){$(fid).focus({preventScroll:true});if(sel)try{$(fid).setSelectionRange(...sel)}catch(x){}}
  else if(fk&&fk[0]){for(const x of m.querySelectorAll(`[data-a="${fk[0]}"]`))if(x.dataset.id===fk[1]&&x.dataset.k===fk[2]&&x.dataset.n===fk[3]&&x.dataset.v===fk[4]){x.focus({preventScroll:true});break}}
- $('brand').textContent=brandT();
+ $('brand').textContent=brandT();document.body.dataset.page=page;
  $('tabs').innerHTML=NAV.map(g=>{const s=g[3].filter(s=>!hidden().includes(s[0]));if(!s.length)return'';const on=g[3].some(x=>x[0]===page),many=s.length>1,op=many&&navOpen(g[0],on);return`<div class="ng ${on?'on':''} ${op?'open':''}"><a class="nm" href="#${s[0][0]}" ${on?'aria-current="true"':''}>${ic(IC[g[2]])}<span>${g[1]}</span></a>${many?`<button class="nt" data-a="navt" data-k="${g[0]}" aria-expanded="${op}" aria-label="Pages in ${g[1]}">${ic(IC.right,17)}</button><div class="sw"><div class="sn">${s.map(x=>`<a href="#${x[0]}" ${x[0]===page?'aria-current="page"':''}>${x[1]}${bdg(x[0])}</a>`).join('')}</div></div>`:''}</div>`}).join('');
  F[page]?.();
 }

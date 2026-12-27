@@ -7,7 +7,7 @@
 <link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-180.png">
 <meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Planner"><meta name="theme-color" content="#7a1436">
 <link rel="stylesheet" href="fonts.css?v=5838062dd3">
-<link rel="stylesheet" href="planner.css?v=9780d94285"><link rel="stylesheet" href="glass.css?v=d6a1cda8ca">
+<link rel="stylesheet" href="planner.css?v=9780d94285"><link rel="stylesheet" href="glass.css?v=d6a1cda8ca"><link rel="stylesheet" href="phone.css?v=2c261f3662">
 <script src="early.js?v=b13922be64"></script>
 </head><body>
 <div id="bg" aria-hidden="true"></div>
@@ -23,13 +23,14 @@
 <header id="head">
   <div class="top"><div class="who"><a class="brand" href="#today" id="brand">Planner</a><span id="sync" role="status"></span></div>
   <form class="catch" data-s="catch"><input id="catch" placeholder="Catch a thought" aria-label="Catch a thought" autocomplete="off"><select id="catchto" aria-label="Save it as"><option value="inbox">Inbox</option><option value="today">Task today</option><option value="later">Task for later</option><option value="note">Note</option><option value="post">Post idea</option><option value="bucket">Bucket list</option><option value="shop">To buy</option><option value="book">Book to read</option></select><button class="add" aria-label="Save thought">Add</button></form>
-  <div class="tools"><button data-a="search" aria-label="Search" id="bsearch"></button><button data-a="replay" aria-label="Read the letter again" id="bheart"></button><a href="#look" aria-label="Settings" id="bset"></a></div></div>
+  <div class="tools"><button data-a="search" aria-label="Search" id="bsearch"></button><button data-a="capture" aria-label="Write something down" id="bcap"></button><button data-a="replay" aria-label="Read the letter again" id="bheart"></button><a href="#look" aria-label="Settings" id="bset"></a></div></div>
   <nav id="tabs" aria-label="Sections"></nav>
 </header>
+<button id="fab" data-a="capture" aria-label="Add something"></button>
 <main id="main"><p class="load" id="load">Opening your planner…</p></main>
 <div id="login" hidden><form class="p" data-s="login"><svg viewBox="0 0 300 120" aria-hidden="true" id="lfl"></svg><h1>Welcome</h1><p id="lnote">Sign in to open your planner.</p>
 <label>Email<input id="lemail" type="email" autocomplete="username" required></label><label>Password<input id="lpass" type="password" autocomplete="current-password" required></label><p id="lerr" role="alert" hidden></p><button class="btn">Sign in</button></form></div>
 <dialog id="dlg"></dialog>
 <div id="toast" role="status"></div>
-<script src="config.js?v=c88659e7fb"></script><script src="vendor/supabase.js?v=4ec3b7e87b"></script><script src="core.js?v=e6bd9ac721"></script><script src="plan.js?v=c955ebbe78"></script><script src="life.js?v=6c9b0d8ef5"></script><script src="brain.js?v=7256e95245"></script><script src="dash.js?v=ba6a89c6a1"></script><script src="boot.js?v=0f66e1264b"></script><script src="cloud.js?v=5d74a4f510"></script><script src="fx.js?v=58db087c7f"></script>
+<script src="config.js?v=c88659e7fb"></script><script src="vendor/supabase.js?v=4ec3b7e87b"></script><script src="core.js?v=3300404b93"></script><script src="plan.js?v=b70f567735"></script><script src="life.js?v=6c9b0d8ef5"></script><script src="brain.js?v=7256e95245"></script><script src="dash.js?v=2156919791"></script><script src="boot.js?v=0f66e1264b"></script><script src="cloud.js?v=5d74a4f510"></script><script src="fx.js?v=58db087c7f"></script>
 </body></html>
