@@ -1,5 +1,5 @@
 /* The look: calm frosted glass on one shared grid. Loaded after planner.css. */
-:root{--gap:16px;--r:24px;--glass:color-mix(in srgb,var(--panel) 62%,transparent);--soft:color-mix(in srgb,color-mix(in srgb,var(--field) 52%,var(--panel)) 72%,transparent);--inset:color-mix(in srgb,var(--panel) 55%,transparent);--edge:color-mix(in srgb,var(--panel) 72%,transparent);--sh:0 1px 2px #0000000a,0 12px 32px -12px color-mix(in srgb,var(--head) 26%,transparent);--frost:blur(26px) saturate(1.35)}
+:root{--chev:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='16' fill='none' stroke='%238d8589' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2 6l4-4 4 4M2 10l4 4 4-4'/%3E%3C/svg%3E");--gap:16px;--r:24px;--glass:color-mix(in srgb,var(--panel) 62%,transparent);--soft:color-mix(in srgb,color-mix(in srgb,var(--field) 52%,var(--panel)) 72%,transparent);--inset:color-mix(in srgb,var(--panel) 55%,transparent);--edge:color-mix(in srgb,var(--panel) 72%,transparent);--sh:0 1px 2px #0000000a,0 12px 32px -12px color-mix(in srgb,var(--head) 26%,transparent);--frost:blur(26px) saturate(1.35)}
 html{-webkit-tap-highlight-color:transparent;-webkit-text-size-adjust:100%}
 body{background:var(--bg);min-height:100dvh}button,a,select,label,.pin{touch-action:manipulation}
 #bg{position:fixed;inset:0;z-index:-1;overflow:hidden;background:radial-gradient(60vw 60vw at 8% -5%,var(--field),transparent 70%),radial-gradient(55vw 55vw at 100% 45%,color-mix(in srgb,var(--field) 80%,var(--accent) 12%),transparent 70%),radial-gradient(60vw 50vw at 25% 110%,color-mix(in srgb,var(--field) 85%,transparent),transparent 72%),var(--bg)}
@@ -63,8 +63,8 @@ input:not([type=checkbox],[type=range],[type=color],[type=file]),select,textarea
 .ghost{position:fixed!important;z-index:40;pointer-events:none;opacity:.94;margin:0;background:var(--panel)!important;color:var(--ink);border-radius:16px;box-shadow:0 18px 44px -8px #0006!important;scale:1.03;overflow:hidden;list-style:none}.lift{opacity:.3}
 @media(prefers-reduced-motion:no-preference){button:active,.subs a:active{transform:scale(.97)}button,.subs a,#tabs a{transition:transform .12s,background-color .18s}}
 .day.over,.kc.over,.p.over{box-shadow:inset 0 0 0 2.5px var(--accent)}
-dialog{background:color-mix(in srgb,var(--panel) 90%,transparent);-webkit-backdrop-filter:blur(34px) saturate(1.4);backdrop-filter:blur(34px) saturate(1.4);border:1px solid var(--edge);box-shadow:0 30px 80px -20px #0007;overscroll-behavior:contain}dialog::backdrop{background:color-mix(in srgb,var(--head) 28%,#0004);-webkit-backdrop-filter:blur(5px);backdrop-filter:blur(5px)}.f .foot{background:none;margin:0 -22px -22px;padding:14px 22px 20px;background:linear-gradient(transparent,var(--panel) 34%)}
-@media(max-width:600px){dialog{width:100%;max-width:100%;margin:auto 0 0;border-radius:28px 28px 0 0;max-height:92dvh}.f{padding-top:26px}.f::before{content:"";position:absolute;top:9px;left:50%;width:42px;height:5px;margin-left:-21px;border-radius:5px;background:color-mix(in srgb,var(--ink) 22%,transparent)}.f .foot{padding-bottom:calc(18px + env(safe-area-inset-bottom))}}
+dialog{background:color-mix(in srgb,var(--panel) 96%,transparent);-webkit-backdrop-filter:blur(34px) saturate(1.4);backdrop-filter:blur(34px) saturate(1.4);border:1px solid var(--edge);box-shadow:0 30px 80px -20px #0007;overscroll-behavior:contain}dialog::backdrop{background:color-mix(in srgb,var(--head) 28%,#0004);-webkit-backdrop-filter:blur(5px);backdrop-filter:blur(5px)}.f .foot{background:none;margin:0 -22px -22px;padding:14px 22px 20px;background:linear-gradient(transparent,var(--panel) 34%)}
+@media(max-width:600px){dialog{width:100%;max-width:100%;margin:auto 0 0;border-radius:28px 28px 0 0;max-height:92dvh}.f .foot{padding-bottom:calc(18px + env(safe-area-inset-bottom))}}
 @media(max-width:600px) and (prefers-reduced-motion:no-preference){dialog[open]{animation:up .28s cubic-bezier(.2,.8,.2,1)}@keyframes up{from{transform:translateY(40%);opacity:0}}}
 #login form{background:color-mix(in srgb,var(--panel) 72%,transparent)}
 [data-drag] button:active{transform:none}
@@ -132,7 +132,7 @@ button:active,.btn:active,.chip:active,.subs a:active,#tabs a:active{transform:s
 #nbody:focus-visible,#ntitle:focus-visible,.mo textarea:focus-visible{outline:none}.ne:has(#nbody:focus-visible,#ntitle:focus-visible),.mo:has(textarea:focus-visible){border-color:color-mix(in srgb,var(--btn) 55%,transparent)}
 /* forms: nothing wider than the sheet, and only up-and-down scrolling */
 dialog{overflow:hidden auto;overflow-x:clip;touch-action:pan-y;overscroll-behavior:contain}
-.f{grid-template-columns:minmax(0,1fr);min-width:0;max-width:100%}.f>*{min-width:0}.f>*:not(.foot){max-width:100%}
+.f{grid-template-columns:minmax(0,1fr);min-width:0;max-width:100%}.f>*{min-width:0}.f>*:not(.foot,.hd){max-width:100%}
 .f .two{align-items:start}.f .two>label{display:grid;grid-template-columns:minmax(0,1fr);gap:6px;font-weight:500;font-size:15px}
 input[type=date],input[type=time]{-webkit-appearance:none;appearance:none;display:block;width:100%;min-width:0!important;max-width:100%;height:48px;line-height:1.4;text-align:start}
 .f input:not([type=checkbox],[type=range],[type=color],[type=file]),.f select{min-height:48px}
@@ -142,5 +142,18 @@ input::-webkit-date-and-time-value{text-align:start;min-height:1.4em;margin:0}
 @media(max-width:760px){html:has(dialog[open]){overflow:hidden}}
 /* same height for every box, on iPhone too */
 input[type=date],input[type=time]{padding-block:12px;line-height:22px}
-select{-webkit-appearance:none;appearance:none;padding-right:34px!important;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='16' fill='none' stroke='%238d8589' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2 6l4-4 4 4M2 10l4 4 4-4'/%3E%3C/svg%3E")!important;background-repeat:no-repeat!important;background-position:right 13px center!important;text-overflow:ellipsis}
+select{-webkit-appearance:none;appearance:none;padding-right:34px!important;background-image:var(--chev)!important;background-repeat:no-repeat!important;background-position:right 13px center!important;text-overflow:ellipsis}
 .f select{height:48px}
+
+/* iPhone zooms the whole page when a box has small text, so every box is at least 16px */
+input,select,textarea,.catch select,.kp select{font-size:16px!important}#ntitle{font-size:26px!important}
+.f>.hd{position:sticky;top:0;z-index:3;background:linear-gradient(var(--panel) 78%,transparent);margin:-22px -22px 0!important;padding:16px 22px 10px}
+#main :is(h1,h2,h3,p,b,small,span,button,a,figcaption,blockquote),dialog :is(h2,p,b,small,button){overflow-wrap:anywhere}
+.tile [data-a=open]>b,.tile .mem small,.tile [data-a=open]>span:first-child{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}.tile.S .ringr>span{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden;min-width:0}
+@media(max-width:600px){.tile.S .chip{flex:1 1 auto;padding:4px 2px!important;font-size:12.5px!important}}
+/* Safari lets a long option push its box wider than the page */
+html{overflow-x:clip}select{overflow:hidden;max-width:100%}label{min-width:0}.f label,.nmeta label{overflow-x:clip;overflow-clip-margin:6px}
+.catch select{background-image:var(--chev)!important;background-repeat:no-repeat!important;background-position:right 9px center!important;padding:8px 28px 8px 6px!important}
+@media(max-width:760px){#tabs{background:color-mix(in srgb,var(--panel) 88%,transparent)}.catch select{max-width:122px}}
+input[type=number]{-moz-appearance:textfield;appearance:textfield}input::-webkit-inner-spin-button,input::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
+@media(max-width:400px){#tabs a{font-size:12px}}

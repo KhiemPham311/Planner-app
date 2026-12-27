@@ -47,7 +47,7 @@ const S=new Map(), dirty=new Set(), running=new Set(), failed=new Set(), UI={}; 
 const brandT=()=>(opt('name','')?opt('name')+"'s ":'My ')+Math.max(2027,new Date().getFullYear());
 const all=(t,f)=>{const r=[];for(const d of S.values())if(d.t===t&&(!f||f(d)))r.push(d);return r.sort(by('c'))};
 const get=id=>S.get(id), set=()=>S.get('settings')||{t:'settings'}, cur=()=>set().cur||'Kč', opt=(k,d)=>set()[k]??d;
-function put(id,patch,quiet){if(!ready)return;const o=S.get(id)||{id,c:Date.now()},n={...o,...patch,id};for(const k in n)if(n[k]===undefined)delete n[k];S.set(id,n);mark(id);if(!quiet)render();return n}
+function put(id,patch,quiet){if(!ready)return;const was=S.get(id),o=was||{id,c:Date.now()},n={...o,...patch,id};for(const k in n)if(n[k]===undefined)delete n[k];S.set(id,n);mark(id,was);if(!quiet)render();return n}
 const add=(t,o)=>put(nid(),{t,...o});
 function del(id,quiet){if(!ready)return;const o=S.get(id);if(!o)return;S.delete(id);mark(id);render();if(quiet)return;let undone=false;toast('Deleted',()=>{undone=true;S.set(id,o);mark(id);render()});if(o.photo)setTimeout(()=>{if(!undone)dropPhoto(o.photo)},9000)}
 const retry=()=>{for(const id of[...failed])if(!running.has(id)){dirty.add(id);flush(id)}};
@@ -138,25 +138,27 @@ function field([k,l,t,o,h,dv],v){v=v??dv??'';const i='f-'+k,L=(x)=>`<label ${h?'
  if(t==='color')return L(`<input type="color" id="${i}" value="${/^#[0-9a-f]{6}$/i.test(v)?v:'#8a63d2'}">`);
  return L(`<input id="${i}" type="${{text:'text',date:'date',time:'time',num:'number'}[t]}" ${t==='num'?'step="any" min="0" inputmode="decimal"':''} value="${e(v)}" ${o===1?'required':''} ${t==='date'||t==='time'?`data-hint="${t==='date'?'Pick a day':'Pick a time'}" ${v?'':`data-none="${t==='date'?'Pick a day':'Pick a time'}"`}`:''} autocomplete="off">`);
 }
-function openForm(t,id,defs={}){
- const o=id?get(id):defs;if(!o)return;const s=T[t];dlg={t,id,photos:{},was:o,fresh:[]};
+function openForm(t,id,defs={},typed){
+ const o=typed?{...(id?get(id):defs),...typed}:id?get(id):defs;if(!o)return;const s=T[t];dlg={t,id,photos:{},was:o,fresh:[]};
  let out='',buf=[];const fl=()=>{while(buf.length)out+=buf.length>1?`<div class="two">${buf.shift()}${buf.shift()}</div>`:buf.shift()};
  for(const f of s.f){const x=field(f,o[f[0]]);if(!x)continue;if(f[4]==='h')buf.push(x);else{fl();out+=x}if(f[2]==='photo')dlg.photos[f[0]]=o[f[0]]||''}fl();
  $('dlg').innerHTML=`<form class="f" data-s="form" novalidate><div class="hd" style="margin:0"><h2>${id?e(s.n):'New '+e(s.n.toLowerCase())}</h2>${btn('close',ic(IC.x),'type="button" aria-label="Close"','ic')}</div>${out}${id&&OWN.includes(t)?ownNotes(id):''}<p class="err" role="alert" hidden></p><div class="foot">${id?btn('delForm','Delete','type="button"','lnk'):'<span></span>'}<button class="btn">Save</button></div></form>`;
- if($('dlg').open)$('dlg').close();$('dlg').showModal();if(!id)$('dlg').querySelector('input:not([type=file]),select')?.focus();
+ if($('dlg').open)$('dlg').close();$('dlg').showModal();$('dlg').scrollTop=0;dlg.start=JSON.stringify(readForm());if(!id&&mouseUser())$('dlg').querySelector('input:not([type=file]),select')?.focus();
 }
+const mouseUser=()=>matchMedia('(hover:hover) and (pointer:fine)').matches; // on a phone, focusing would throw the keyboard up at once
+const NUM1=['days','every','goal','day'];
 function readForm(){const o={};for(const[k,,t]of T[dlg.t].f){const x=$('f-'+k);
  if(t==='list'||t==='plain'){o[k]=[...$('dlg').querySelectorAll(`[data-list="${k}"] .lr`)].map(r=>({x:r.querySelector('[data-l]').value.trim(),d:!!r.querySelector('[type=checkbox]')?.checked})).filter(r=>r.x)}
- else if(t==='photo')o[k]=dlg.photos[k];else if(t==='stars')o[k]=+$('dlg').querySelector('[data-stars]').dataset.stars;else if(!x)o[k]=dlg.was[k]??'';else if(t==='chk')o[k]=x.checked;else if(t==='num')o[k]=x.value===''?'':+x.value;else o[k]=x.value.trim()}return o}
+ else if(t==='photo')o[k]=dlg.photos[k];else if(t==='stars')o[k]=+$('dlg').querySelector('[data-stars]').dataset.stars;else if(!x)o[k]=dlg.was[k]??'';else if(t==='chk')o[k]=x.checked;else if(t==='num'){const v=Math.min(1e12,Math.max(0,+x.value||0));o[k]=x.value===''?'':NUM1.includes(k)?Math.max(1,Math.round(v)):v}else o[k]=x.value.trim()}return o}
 function shut(saved){if(!dlg)return;if(!saved)dlg.fresh.forEach(dropPhoto);dlg=null;$('dlg').close();$('dlg').innerHTML=''}
 F.form=()=>{const o=readForm(),t=dlg.t,err=$('dlg').querySelector('.err');for(const[k,l,ty,r]of T[t].f)if(r===1&&(o[k]===''||o[k]==null)){err.hidden=false;err.textContent=l+' is needed.';$('f-'+k).focus();return}
  if(t==='meal'&&!o.recipe&&!o.title){err.hidden=false;err.textContent='Pick a recipe or write the meal.';return}
- if(o.link&&!/^https?:\/\//.test(o.link))o.link='https://'+o.link;if(t==='book'&&o.status==='Finished'&&!o.finished)o.finished=today();if(t==='post'&&dlg.was.pos==null)o.pos=Date.now();
+ if(o.link&&/^[\w-]+(\.[\w-]+)+([/?#]\S*)?$/.test(o.link))o.link='https://'+o.link;if(t==='book'&&o.status==='Finished'&&!o.finished)o.finished=today();if(t==='post'&&dlg.was.pos==null)o.pos=Date.now();
  for(const k in dlg.photos)if(dlg.was[k]&&dlg.was[k]!==o[k])dropPhoto(dlg.was[k]);
  const extra=dlg.id?{}:Object.fromEntries(Object.entries(dlg.was).filter(([k])=>!(k in o)));put(dlg.id||nid(),{t,...extra,...o});shut(true)};
 A.new=el=>{const{t,a,id,n,k,...d}=el.dataset;openForm(t,null,{date:['event','exam','study','workout','challenge','money','meal'].includes(t)?today():'',...d})};
 A.open=el=>{const o=get(el.dataset.id);if(!o)return;if(o.t==='note'){UI.note=o.id;UI.nopen=1;location.hash='notes';render();return}openForm(o.t,o.id)};
-A.close=()=>shut();A.delForm=()=>{const i=dlg.id;shut(true);del(i)};A.rm=el=>del(el.dataset.id);
+const closeForm=()=>{if(!dlg)return;if(!T[dlg.t]||dlg.fresh.length)return shut();const v=readForm(),{t,id,was,start}=dlg;const ch=JSON.stringify(v)!==start;shut();if(ch)toast('Closed without saving',()=>openForm(t,id,was,v))};A.close=closeForm;A.delForm=()=>{const i=dlg.id;shut(true);del(i)};A.rm=el=>del(el.dataset.id);
 A.lrm=el=>{const p=el.closest('.lr'),w=p.parentNode;if(w.children.length>1)p.remove();else p.querySelector('[data-l]').value=''};
 A.star=el=>{const w=el.parentNode,n=+el.dataset.n===+w.dataset.stars?0:+el.dataset.n;w.dataset.stars=n;[...w.children].forEach((b,i)=>b.textContent=i<n?'★':'☆')};
 A.pfx=el=>{const k=el.dataset.k;dlg.photos[k]='';el.closest('.pf').outerHTML=pfield(k,'')};
@@ -178,9 +180,10 @@ I.q=el=>{const q=el.value.toLowerCase().trim();$('qr').innerHTML=q?([...S.values
 A.found=el=>{$('dlg').close();A.open(el)};
 
 // ---------- everything that has a date ----------
-const occurs=(o,d)=>{if(!o.date||d<o.date||(o.until&&d>o.until))return false;if(d===o.date)return true;return o.repeat==='weekly'?dow(d)===dow(o.date):o.repeat==='monthly'?d.slice(8)===o.date.slice(8):o.repeat==='yearly'?d.slice(5)===o.date.slice(5):false};
+const inMonth=(ym,n)=>ym+'-'+pad(Math.min(n,diff(ym+'-01',addM(ym,1)+'-01'))), yearly=(s,y)=>inMonth(y+s.slice(4,7),+s.slice(8));
+const occurs=(o,d)=>{if(!o.date||d<o.date||(o.until&&d>o.until))return false;if(d===o.date)return true;return o.repeat==='weekly'?dow(d)===dow(o.date):o.repeat==='monthly'?d===inMonth(d.slice(0,7),+o.date.slice(8)):o.repeat==='yearly'?d===yearly(o.date,d.slice(0,4)):false};
 function onDay(d){const r=[],p=(o,k,x={})=>r.push({o,k,title:o.title,s:o.start||o.time||'',e:o.end||'',...x});
- for(const o of S.values())switch(o.t){case'event':occurs(o,d)&&p(o,o.course?'school':'event',{sub:o.place||get(o.course)?.room});break;case'exam':o.date===d&&p(o,'school',{title:o.kind+': '+o.title,sub:o.place});break;case'post':o.date===d&&p(o,'post',{sub:o.kind+', '+(o.status||'').toLowerCase()});break;case'trip':o.date&&o.date<=d&&d<=(o.to||o.date)&&p(o,'trip');break;case'person':o.bday?.slice(5)===d.slice(5)&&p(o,'bday',{title:o.title+"'s birthday"});break;case'goal':o.by===d&&p(o,'goal');break;case'project':o.due===d&&p(o,'goal',{sub:'Due'});break;case'workout':o.date===d&&p(o,'trip',{sub:o.mins?o.mins+' min':''});break;case'bucket':o.date===d&&p(o,'goal')}
+ for(const o of S.values())switch(o.t){case'event':occurs(o,d)&&p(o,o.course?'school':'event',{sub:o.place||get(o.course)?.room});break;case'exam':o.date===d&&p(o,'school',{title:o.kind+': '+o.title,sub:o.place});break;case'post':o.date===d&&p(o,'post',{sub:o.kind+', '+(o.status||'').toLowerCase()});break;case'trip':o.date&&o.date<=d&&d<=(o.to||o.date)&&p(o,'trip');break;case'person':o.bday&&d===yearly(o.bday,d.slice(0,4))&&p(o,'bday',{title:o.title+"'s birthday"});break;case'goal':o.by===d&&p(o,'goal');break;case'project':o.due===d&&p(o,'goal',{sub:'Due'});break;case'workout':o.date===d&&p(o,'trip',{sub:o.mins?o.mins+' min':''});break;case'bucket':o.date===d&&p(o,'goal')}
  return r.sort(by('s'))}
 const itB=(i,x='')=>`<button class="it" style="--k:var(--k-${i.k})${x}" data-a="open" data-id="${i.o.id}">${e(i.title)}${i.s||i.sub?`<small>${[i.s+(i.e?' to '+i.e:''),e(i.sub||'')].filter(Boolean).join(', ')}</small>`:''}</button>`;
 const taskR=(o,x='')=>`<div class="row ${o.done?'done':''}" ${x}>${ck('done',o.done,o.title,`data-id="${o.id}"`)}<button class="t" data-a="open" data-id="${o.id}">${o.prio?'<b>'+e(o.title)+'</b>':e(o.title)}${get(o.course)||get(o.project)?`<small>${e((get(o.course)||get(o.project)).title)}</small>`:''}</button></div>`;

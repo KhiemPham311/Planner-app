@@ -18,3 +18,6 @@ new MutationObserver(()=>{if(lit&&!lit.isConnected){lit=null;if(glow.classList.c
 // pages arrive gently, only when the page really changes
 let shown='';const arrive=()=>{const h=location.hash;if(h===shown||calm.matches)return;shown=h;const b=document.body;b.classList.remove('enter');void b.offsetWidth;b.classList.add('enter');clearTimeout(arrive.t);arrive.t=setTimeout(()=>b.classList.remove('enter'),1100)};
 addEventListener('hashchange',arrive);
+
+// iPhone only shows pressed buttons when the page listens for touches
+document.addEventListener('touchstart',()=>{},{passive:true});
