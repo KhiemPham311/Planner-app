@@ -83,3 +83,35 @@ main,.warn{margin-left:264px}
 }
 @media(min-width:1181px) and (max-width:1340px){.tile.S .big{font-size:25px}.tile{padding-inline:14px}}
 @media(min-width:1181px){.hero svg.garden{width:48%}#head{overflow:hidden}#tabs{flex:1;min-height:0;overflow-y:auto;scrollbar-width:none;margin-inline:-4px;padding:3px 4px}#tabs a,.sn{flex:none}.catch input{min-height:44px}}
+/* motion */
+:root{--ease:cubic-bezier(.22,.9,.3,1);--spring:cubic-bezier(.3,1.5,.5,1)}
+#glow{position:fixed;left:-260px;top:-260px;width:520px;height:520px;z-index:7;pointer-events:none;border-radius:50%;opacity:0;transition:opacity .5s;background:radial-gradient(closest-side,color-mix(in srgb,var(--field) 70%,var(--accent)),transparent);will-change:transform}#glow.on{opacity:.26}
+:root[style*="scheme:dark"] #glow.on,:root[style*="scheme: dark"] #glow.on{opacity:.34}
+.p,.card,.day,.mo,.md,.cd,.kc{position:relative}
+.tile::after,.hero::after,.p::after,.card::after,.day::after,.mo::after,.md::after,.cd::after,.kc::after,.feed::after,#head::after,#login form::after{content:"";position:absolute;inset:0;border-radius:inherit;padding:1.5px;pointer-events:none;opacity:0;transition:opacity .35s;z-index:4;background:radial-gradient(260px circle at var(--mx,50%) var(--my,50%),color-mix(in srgb,var(--btn) 62%,var(--accent)),transparent 72%);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0)}
+.feed{position:relative}.lit::after{opacity:.75!important}
+.rip{position:fixed;z-index:60;width:76px;height:76px;margin:-38px;border-radius:50%;pointer-events:none;background:radial-gradient(closest-side,transparent 35%,color-mix(in srgb,var(--accent) 34%,var(--field)),transparent)}
+@media(prefers-reduced-motion:no-preference){
+.tile,.card,.day,.mo,.md,.cd,.hero{transition:transform .45s var(--ease),box-shadow .45s var(--ease),border-color .3s}
+button,.btn,.chip,.it,.nb,#tabs a,.subs a,.tools>*,.kp,.bk,.lnk,.strip button,.slots button,.th button{transition:transform .32s var(--ease),background-color .25s,color .25s,box-shadow .32s,filter .25s,opacity .25s}
+input,select,textarea{transition:border-color .25s,box-shadow .25s,background-color .25s}
+button:active,.btn:active,.chip:active,.subs a:active,#tabs a:active{transform:scale(.95);transition-duration:.09s}[data-drag] button:active{transform:none}
+.rip{animation:rip .55s var(--ease) forwards}@keyframes rip{from{transform:scale(.25);opacity:.8}to{transform:scale(1.5);opacity:0}}
+.pop i,.dot.pop,.chip.pop,.cg .pop{animation:pop .42s var(--spring)}@keyframes pop{0%{transform:scale(.7)}60%{transform:scale(1.12)}100%{transform:none}}
+.ck[aria-checked=true].pop svg path,.dot[aria-checked=true].pop svg path{stroke-dasharray:24;animation:draw .34s .06s var(--ease) backwards}@keyframes draw{from{stroke-dashoffset:24}to{stroke-dashoffset:0}}
+.enter .band>div,.enter .wrap>:not(.dash),.enter .dash>*{animation:rise .55s var(--ease) backwards}@keyframes rise{from{opacity:0;transform:translateY(14px)}}
+.enter .wrap>:nth-child(2),.enter .dash>:nth-child(2){animation-delay:.04s}.enter .wrap>:nth-child(3),.enter .dash>:nth-child(3){animation-delay:.08s}.enter .dash>:nth-child(4){animation-delay:.12s}.enter .dash>:nth-child(5){animation-delay:.15s}.enter .dash>:nth-child(6){animation-delay:.18s}.enter .dash>:nth-child(n+7){animation-delay:.21s}
+.enter .sn a{animation:slide .4s var(--ease) backwards}.enter .sn a:nth-child(2){animation-delay:.03s}.enter .sn a:nth-child(3){animation-delay:.06s}.enter .sn a:nth-child(n+4){animation-delay:.09s}@keyframes slide{from{opacity:0;transform:translateX(-8px)}}
+#toast{transition:transform .4s var(--ease),opacity .3s,visibility .3s;transform:translateY(16px);opacity:0}#toast.on{transform:none;opacity:1}
+}
+@media(prefers-reduced-motion:no-preference) and (min-width:601px){dialog[open]{animation:open .34s var(--ease)}@keyframes open{from{opacity:0;transform:translateY(12px) scale(.97)}}}
+@media(hover:hover) and (prefers-reduced-motion:no-preference){
+.dash:not(.ed) .tile:hover,.card:hover,.mo:hover{transform:translateY(-3px)}.cd:hover{transform:translateY(-2px)}
+.btn:hover,.chip:hover,.strip button:hover{transform:translateY(-1.5px)}.btn:hover{filter:brightness(1.06);box-shadow:0 8px 20px -8px color-mix(in srgb,var(--btn) 60%,transparent)}.btn.alt:hover{filter:none}
+.btn:active,.chip:active,.strip button:active{transform:scale(.95)}
+.it:hover{transform:translateX(2px);filter:brightness(1.02)}#tabs a svg,.tools svg,.th1 svg{transition:transform .35s var(--spring),opacity .25s}#tabs a:hover svg,.tools>*:hover svg{transform:scale(1.13)}.tile:hover .th1 svg{transform:translateX(3px);opacity:.9}
+.card .ph img,.strip img{transition:transform .7s var(--ease)}.card:hover .ph img,.strip button:hover img{transform:scale(1.045)}.ck:hover i,.dot:hover:not(:disabled){box-shadow:0 0 0 5px color-mix(in srgb,var(--btn) 14%,transparent)}.ck i,.dot{transition:box-shadow .25s,background-color .2s,border-color .2s}
+.bk:hover{transform:translateY(-8px)}
+}
+@media print,(hover:none){#glow{display:none}}
+:root.lite{--frost:none;--glass:color-mix(in srgb,var(--panel) 78%,transparent)}
