@@ -79,7 +79,7 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden&&ready)syn
 
 // new versions: look for one when the planner is opened or comes back, then switch over when she is not in the middle of something
 function updates(){const sw=navigator.serviceWorker;let had=!!sw.controller,due=false,last=0,reg=null;
- const swap=()=>{const f=document.activeElement;if(!due||$('dlg').open||!$('login').hidden&&$('lpass').value||$('letter').classList.contains('show')||/INPUT|TEXTAREA|SELECT/.test(f?.tagName)&&!document.hidden||dr)return;due=false;flushAll();setTimeout(()=>location.reload(),250)};
+ const swap=()=>{const f=document.activeElement;if(!due||UI.hold>Date.now()||$('dlg').open||!$('login').hidden&&$('lpass').value||$('letter').classList.contains('show')||/INPUT|TEXTAREA|SELECT/.test(f?.tagName)&&!document.hidden||dr)return;due=false;flushAll();setTimeout(()=>location.reload(),250)};
  const look=()=>{if(reg&&Date.now()-last>60000){last=Date.now();reg.update().catch(()=>{})}};
  sw.addEventListener('controllerchange',()=>{if(!had){had=true;return}due=true;swap()});
  sw.register('sw.js',{updateViaCache:'none'}).then(r=>{reg=r;look()}).catch(()=>{});
